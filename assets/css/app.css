@@ -1,0 +1,147 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/elixir_ai_web";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. You can update this file by fetching the latest version with:
+   curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui.js
+   Make sure to look at the daisyUI changelog: https://daisyui.com/docs/changelog/ */
+@plugin "../vendor/daisyui" {
+  themes: false;
+}
+
+/* daisyUI theme plugin. You can update this file by fetching the latest version with:
+  curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui-theme.js
+  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
+  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+@plugin "../vendor/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(17% 0.012 46);
+  --color-base-200: oklch(21% 0.014 44);
+  --color-base-300: oklch(27% 0.015 43);
+  --color-base-content: oklch(96% 0.01 85);
+  --color-primary: oklch(74% 0.18 50);
+  --color-primary-content: oklch(18% 0.018 42);
+  --color-secondary: oklch(69% 0.083 182);
+  --color-secondary-content: oklch(17% 0.014 184);
+  --color-accent: oklch(77% 0.097 120);
+  --color-accent-content: oklch(16% 0.016 122);
+  --color-neutral: oklch(28% 0.019 42);
+  --color-neutral-content: oklch(95% 0.01 85);
+  --color-info: oklch(73% 0.128 242);
+  --color-info-content: oklch(18% 0.021 242);
+  --color-success: oklch(76% 0.11 165);
+  --color-success-content: oklch(17% 0.015 165);
+  --color-warning: oklch(82% 0.145 78);
+  --color-warning-content: oklch(20% 0.021 72);
+  --color-error: oklch(68% 0.19 25);
+  --color-error-content: oklch(17% 0.02 24);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 1rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "../vendor/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(97% 0.016 86);
+  --color-base-200: oklch(93% 0.015 80);
+  --color-base-300: oklch(86% 0.016 74);
+  --color-base-content: oklch(22% 0.02 35);
+  --color-primary: oklch(63% 0.16 49);
+  --color-primary-content: oklch(98% 0.01 85);
+  --color-secondary: oklch(56% 0.07 185);
+  --color-secondary-content: oklch(98% 0.006 185);
+  --color-accent: oklch(62% 0.1 120);
+  --color-accent-content: oklch(98% 0.006 120);
+  --color-neutral: oklch(26% 0.02 35);
+  --color-neutral-content: oklch(96% 0.01 86);
+  --color-info: oklch(63% 0.145 242);
+  --color-info-content: oklch(98% 0.01 242);
+  --color-success: oklch(57% 0.11 164);
+  --color-success-content: oklch(97% 0.008 160);
+  --color-warning: oklch(72% 0.15 75);
+  --color-warning-content: oklch(20% 0.018 70);
+  --color-error: oklch(59% 0.19 25);
+  --color-error-content: oklch(98% 0.008 28);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 1rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* This file is for your main application CSS */
+.math-shell {
+  background:
+    radial-gradient(circle at top left, color-mix(in oklch, var(--color-primary) 20%, transparent) 0, transparent 34rem),
+    radial-gradient(circle at bottom right, color-mix(in oklch, var(--color-secondary) 18%, transparent) 0, transparent 30rem),
+    linear-gradient(180deg, color-mix(in oklch, var(--color-base-100) 96%, white) 0%, var(--color-base-200) 100%);
+}
+
+.math-panel {
+  position: relative;
+  border: 1px solid color-mix(in oklch, var(--color-base-300) 70%, transparent);
+  border-radius: 1.75rem;
+  background:
+    linear-gradient(145deg, color-mix(in oklch, var(--color-base-100) 92%, white) 0%, color-mix(in oklch, var(--color-base-100) 84%, var(--color-base-200)) 100%);
+  box-shadow:
+    0 24px 60px color-mix(in oklch, var(--color-neutral) 16%, transparent),
+    inset 0 1px 0 color-mix(in oklch, white 65%, transparent);
+}
+
+.math-panel-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -8rem -10rem auto;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, color-mix(in oklch, var(--color-primary) 18%, transparent) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.math-display {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Georgia Pro", Georgia, serif;
+  letter-spacing: -0.06em;
+}
+
+.math-kicker {
+  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+}
