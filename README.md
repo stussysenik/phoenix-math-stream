@@ -8,6 +8,16 @@ Phoenix app for a simple math streaming workflow:
 - Optional NVIDIA NIM fallback for natural-language parsing
 - Optional Wolfram short-answer fallback
 
+## Screenshots
+
+### Landing page
+
+![Landing page](docs/screenshots/home.png)
+
+### NIM-backed derivative flow
+
+![NIM-backed derivative flow](docs/screenshots/nim-derivative.png)
+
 ## Boot
 
 1. Run `mix setup`
