@@ -1,5 +1,8 @@
 # ElixirAi Math Stream
 
+![Demo](demo.gif)
+
+
 Phoenix app for a simple math streaming workflow:
 
 - Phoenix LiveView UI for streamed pipeline events
